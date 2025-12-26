@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Construction Cost Estimator - Sri Bharath Construction</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700;800&family=Cinzel:wght@400;500;600;700;800&family=Libre+Baskerville:wght@400;700&family=Lora:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="services-new.css">
+    <link rel="stylesheet" href="responsive.css">
+    
+    <!-- Firebase SDK (Firestore only - no Auth needed) -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+</head>
+<body style="opacity: 1 !important; visibility: visible !important;">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-text">OMR, Chennai</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#services">Services</a></li>
+                <li><a href="index.html#projects">Projects</a></li>
+                <li><a href="index.html#current-projects">Current Projects</a></li>
+                <li><a href="estimate.html" class="btn-primary">Get Estimate</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Estimate Calculator Section -->
+    <section id="estimate" class="estimate-calculator" style="display: block !important; visibility: visible !important; opacity: 1 !important; margin-top: 100px !important; padding: 4rem 0 !important;">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Cost Estimator</span>
+                <h2 class="section-title">Construction Cost Estimator Tool</h2>
+                <p class="section-description">Your Trusted Partner in Building Dreams. Get an accurate estimate for your construction project.</p>
+            </div>
+
+            <div class="calculator-wrapper" style="display: block !important; visibility: visible !important; opacity: 1 !important; max-width: 900px !important; margin: 0 auto !important; background: #ffffff !important; border-radius: 20px !important; padding: 3rem !important; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1) !important;">
+                
+                <!-- Progress Indicator -->
+                <div class="progress-indicator">
+                    <div class="progress-step active" data-step="1">
+                        <div class="step-number">1</div>
+                        <div class="step-label">Basic Info</div>
+                    </div>
+                    <div class="progress-line"></div>
+                    <div class="progress-step" data-step="2">
+                        <div class="step-number">2</div>
+                        <div class="step-label">Materials</div>
+                    </div>
+                    <div class="progress-line"></div>
+                    <div class="progress-step" data-step="3">
+                        <div class="step-number">3</div>
+                        <div class="step-label">Contact</div>
+                    </div>
+                </div>
+
+                <!-- Step 1: Basic Information -->
+                <div class="calculator-step active" data-step="1" style="display: block !important; visibility: visible !important; opacity: 1 !important;">
+                    <div class="step-header">
+                        <h3>Basic Information</h3>
+                        <p>Let's start with some basic details about your project</p>
+                    </div>
+                    <div class="step-content">
+                        <div class="form-group">
+                            <label for="city">City/Location</label>
+                            <select id="city" class="form-select" required>
+                                <option value="">Select City</option>
+                                <option value="chennai">Chennai</option>
+                                <option value="omr">OMR</option>
+                                <option value="tambaram">Tambaram</option>
+                                <option value="velachery">Velachery</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="slabArea">Slab Area (sqft)</label>
+                            <select id="slabArea" class="form-select" required>
+                                <option value="">Select Slab Area</option>
+                                <option value="400-1000">400 - 1,000 sqft</option>
+                                <option value="1001-2000">1,001 - 2,000 sqft</option>
+                                <option value="2001-3000">2,001 - 3,000 sqft</option>
+                                <option value="3001-5000">3,001 - 5,000 sqft</option>
+                                <option value="5000+">5,000+ sqft</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="floors">Number of Floors</label>
+                            <select id="floors" class="form-select" required>
+                                <option value="">Select Floors</option>
+                                <option value="1">1 Floor</option>
+                                <option value="2">2 Floors</option>
+                                <option value="3">3 Floors</option>
+                                <option value="4">4 Floors</option>
+                                <option value="5+">5+ Floors</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="foundation">Foundation Type</label>
+                            <select id="foundation" class="form-select" required>
+                                <option value="">Select Foundation</option>
+                                <option value="isolated">Isolated Footing</option>
+                                <option value="pile">Pile Foundation</option>
+                                <option value="matt">Mat Foundation</option>
+                                <option value="basement">Basement Foundation</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="step-actions">
+                        <button class="btn-next" onclick="nextStep()">Next →</button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Materials Selection -->
+                <div class="calculator-step" data-step="2" style="display: none !important; visibility: hidden !important; opacity: 0 !important;">
+                    <div class="step-header">
+                        <h3>Choose Construction Materials</h3>
+                        <p>Select the materials you want to use for your construction</p>
+                    </div>
+                    <div class="materials-grid">
+                        <!-- Cement -->
+                        <div class="material-card mandatory" data-material="cement">
+                            <div class="material-image">
+                                <img src="assets/images/brands/ultratech-cement.png" alt="Cement" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22200%22 height=%22200%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 font-size=%2240%22%3E🏗️%3C/text%3E%3C/svg%3E'">
+                            </div>
+                            <div class="material-checkbox">
+                                <input type="checkbox" id="cement" checked disabled>
+                                <label for="cement">
+                                    <span class="material-label">Mandatory</span>
+                                    <span class="material-name">Cement</span>
+                                </label>
+                            </div>
+                            <div class="material-options">
+                                <button class="brand-selector-btn" onclick="openBrandModal('cement'); return false;">
+                                    <span id="cement-selected-text">Choose Brand</span>
+                                    <span class="brand-arrow">▼</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Steel -->
+                        <div class="material-card mandatory" data-material="steel">
+                            <div class="material-image">
+                                <img src="assets/images/brands/tata-tmt.png" alt="Steel" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22200%22 height=%22200%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 font-size=%2240%22%3E⚙️%3C/text%3E%3C/svg%3E'">
+                            </div>
+                            <div class="material-checkbox">
+                                <input type="checkbox" id="steel" checked disabled>
+                                <label for="steel">
+                                    <span class="material-label">Mandatory</span>
+                                    <span class="material-name">Steel</span>
+                                </label>
+                            </div>
+                            <div class="material-options">
+                                <button class="brand-selector-btn" onclick="openBrandModal('steel'); return false;">
+                                    <span id="steel-selected-text">Choose Brand</span>
+                                    <span class="brand-arrow">▼</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Bricks -->
+                        <div class="material-card mandatory" data-material="bricks">
+                            <div class="material-image">
+                                <img src="assets/images/brands/red-clay-bricks.jpg" alt="Bricks" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22200%22 height=%22200%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 font-size=%2240%22%3E🧱%3C/text%3E%3C/svg%3E'">
+                            </div>
+                            <div class="material-checkbox">
+                                <input type="checkbox" id="bricks" checked disabled>
+                                <label for="bricks">
+                                    <span class="material-label">Mandatory</span>
+                                    <span class="material-name">Bricks</span>
+                                </label>
+                            </div>
+                            <div class="material-options">
+                                <button class="brand-selector-btn" onclick="openBrandModal('bricks'); return false;">
+                                    <span id="bricks-selected-text">Choose Type</span>
+                                    <span class="brand-arrow">▼</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Wiring -->
+                        <div class="material-card recommended" data-material="wiring">
+                            <div class="material-image">
+                                <img src="assets/images/brands/polycab-wires.png" alt="Wiring" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22200%22 height=%22200%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 font-size=%2240%22%3E⚡%3C/text%3E%3C/svg%3E'">
+                            </div>
+                            <div class="material-checkbox">
+                                <input type="checkbox" id="wiring">
+                                <label for="wiring">
+                                    <span class="material-label">Recommended</span>
+                                    <span class="material-name">Wiring</span>
+                                </label>
+                            </div>
+                            <div class="material-options">
+                                <button class="brand-selector-btn" onclick="openBrandModal('wiring'); return false;">
+                                    <span id="wiring-selected-text">Choose Brand</span>
+                                    <span class="brand-arrow">▼</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Plumbing -->
+                        <div class="material-card recommended" data-material="plumbing">
+                            <div class="material-image">
+                                <img src="assets/images/brands/finolex-pipes.png" alt="Plumbing" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22200%22 height=%22200%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 font-size=%2240%22%3E🚿%3C/text%3E%3C/svg%3E'">
+                            </div>
+                            <div class="material-checkbox">
+                                <input type="checkbox" id="plumbing">
+                                <label for="plumbing">
+                                    <span class="material-label">Recommended</span>
+                                    <span class="material-name">Plumbing</span>
+                                </label>
+                            </div>
+                            <div class="material-options">
+                                <button class="brand-selector-btn" onclick="openBrandModal('plumbing'); return false;">
+                                    <span id="plumbing-selected-text">Choose Brand</span>
+                                    <span class="brand-arrow">▼</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Putty -->
+                        <div class="material-card optional" data-material="putty">
+                            <div class="material-image">
+                                <img src="assets/images/brands/asian-paints-putty.png" alt="Putty" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22200%22 height=%22200%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 font-size=%2240%22%3E🎨%3C/text%3E%3C/svg%3E'">
+                            </div>
+                            <div class="material-checkbox">
+                                <input type="checkbox" id="putty">
+                                <label for="putty">
+                                    <span class="material-label">Putty</span>
+                                    <span class="material-name">Putty</span>
+                                </label>
+                            </div>
+                            <div class="material-options">
+                                <button class="brand-selector-btn" onclick="openBrandModal('putty'); return false;">
+                                    <span id="putty-selected-text">Choose Brand</span>
+                                    <span class="brand-arrow">▼</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Paint -->
+                        <div class="material-card optional" data-material="paint">
+                            <div class="material-image">
+                                <img src="assets/images/brands/asian-paints.png" alt="Paint" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22200%22 height=%22200%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 font-size=%2240%22%3E🖌️%3C/text%3E%3C/svg%3E'">
+                            </div>
+                            <div class="material-checkbox">
+                                <input type="checkbox" id="paint">
+                                <label for="paint">
+                                    <span class="material-label">Paint</span>
+                                    <span class="material-name">Paints</span>
+                                </label>
+                            </div>
+                            <div class="material-options">
+                                <button class="brand-selector-btn" onclick="openBrandModal('paint'); return false;">
+                                    <span id="paint-selected-text">Choose Brand</span>
+                                    <span class="brand-arrow">▼</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Windows -->
+                        <div class="material-card optional" data-material="window">
+                            <div class="material-image">
+                                <img src="assets/images/brands/fenesta-windows.jpg" alt="Windows" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22200%22 height=%22200%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 font-size=%2240%22%3E🪟%3C/text%3E%3C/svg%3E'">
+                            </div>
+                            <div class="material-checkbox">
+                                <input type="checkbox" id="window">
+                                <label for="window">
+                                    <span class="material-label">Window</span>
+                                    <span class="material-name">Windows</span>
+                                </label>
+                            </div>
+                            <div class="material-options">
+                                <button class="brand-selector-btn" onclick="openBrandModal('window'); return false;">
+                                    <span id="window-selected-text">Choose Brand</span>
+                                    <span class="brand-arrow">▼</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Doors -->
+                        <div class="material-card optional" data-material="door">
+                            <div class="material-image">
+                                <img src="assets/images/brands/century-doors.png" alt="Doors" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22200%22 height=%22200%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 font-size=%2240%22%3E🚪%3C/text%3E%3C/svg%3E'">
+                            </div>
+                            <div class="material-checkbox">
+                                <input type="checkbox" id="door">
+                                <label for="door">
+                                    <span class="material-label">Door</span>
+                                    <span class="material-name">Doors</span>
+                                </label>
+                            </div>
+                            <div class="material-options">
+                                <button class="brand-selector-btn" onclick="openBrandModal('door'); return false;">
+                                    <span id="door-selected-text">Choose Brand</span>
+                                    <span class="brand-arrow">▼</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="step-actions">
+                        <button class="btn-prev" onclick="prevStep()">← Previous</button>
+                        <button class="btn-next" onclick="nextStep()">Next →</button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Contact Information -->
+                <div class="calculator-step" data-step="3" style="display: none !important; visibility: hidden !important; opacity: 0 !important;">
+                    <div class="step-header">
+                        <h3>Almost Done!</h3>
+                        <p>We'll prepare your personalized construction estimate and send it to you</p>
+                    </div>
+                    
+                    <div class="contact-form-wrapper-simple" style="display: block !important; visibility: visible !important; opacity: 1 !important; max-width: 600px !important; width: 100% !important; margin: 2rem auto !important; padding: 2.5rem !important; background: #f9f9f9 !important; border-radius: 15px !important; box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1) !important; min-height: 500px !important;">
+                        <form class="contact-form-simple" onsubmit="handleContactSubmit(event)" style="display: flex !important; flex-direction: column !important; gap: 1.5rem !important; visibility: visible !important; opacity: 1 !important;">
+                            
+                            <div class="form-group" style="display: block !important; visibility: visible !important; opacity: 1 !important; margin-bottom: 1.5rem !important;">
+                                <label style="display: block !important; visibility: visible !important; margin-bottom: 0.5rem !important; font-weight: 600 !important; color: #000 !important; font-size: 0.95rem !important;">Your Name</label>
+                                <input type="text" id="contact-name" class="form-input" placeholder="Enter your name" required style="display: block !important; visibility: visible !important; width: 100% !important; padding: 1rem 1.2rem !important; border: 2px solid #333 !important; border-radius: 10px !important; font-size: 16px !important; background: #fff !important; color: #000 !important; min-height: 44px !important; box-sizing: border-box !important;">
+                            </div>
+                            
+                            <div class="form-group" style="display: block !important; visibility: visible !important; opacity: 1 !important; margin-bottom: 1.5rem !important;">
+                                <label style="display: block !important; visibility: visible !important; margin-bottom: 0.5rem !important; font-weight: 600 !important; color: #000 !important; font-size: 0.95rem !important;">Mobile Number</label>
+                                <input type="tel" id="contact-mobile" class="form-input" placeholder="Enter your mobile number" required pattern="[0-9]{10}" maxlength="10" style="display: block !important; visibility: visible !important; width: 100% !important; padding: 1rem 1.2rem !important; border: 2px solid #333 !important; border-radius: 10px !important; font-size: 16px !important; background: #fff !important; color: #000 !important; min-height: 44px !important; box-sizing: border-box !important;">
+                            </div>
+                            
+                            <div class="form-group" style="display: block !important; visibility: visible !important; opacity: 1 !important; margin-bottom: 1.5rem !important;">
+                                <label style="display: block !important; visibility: visible !important; margin-bottom: 0.5rem !important; font-weight: 600 !important; color: #000 !important; font-size: 0.95rem !important;">Email Address (Optional)</label>
+                                <input type="email" id="contact-email" class="form-input" placeholder="Enter your email address" style="display: block !important; visibility: visible !important; width: 100% !important; padding: 1rem 1.2rem !important; border: 2px solid #333 !important; border-radius: 10px !important; font-size: 16px !important; background: #fff !important; color: #000 !important; min-height: 44px !important; box-sizing: border-box !important;">
+                            </div>
+                            
+                            
+                            <div class="form-group" style="display: block !important; visibility: visible !important; opacity: 1 !important; margin-bottom: 1.5rem !important;">
+                                <button type="submit" class="btn-primary-estimate btn-full" style="display: block !important; visibility: visible !important; width: 100% !important; padding: 1rem 2.5rem !important; border: none !important; border-radius: 8px !important; background: #D4774C !important; color: #fff !important; font-size: 1rem !important; font-weight: 600 !important; cursor: pointer !important; min-height: 50px !important;">Get My Estimate</button>
+                                <p class="form-note" style="display: block !important; visibility: visible !important; margin-top: 1rem !important; text-align: center !important; font-size: 0.9rem !important; color: #666 !important;">Our team will contact you soon for your estimate</p>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <div class="step-actions">
+                        <button class="btn-prev" onclick="prevStep()">← Previous</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h4>Sri Bharath Construction</h4>
+                    <p>Your trusted partner in building dreams. We deliver quality construction services with excellence and integrity.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#about">About Us</a></li>
+                        <li><a href="index.html#services">Services</a></li>
+                        <li><a href="index.html#projects">Projects</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <p>OMR, Chennai</p>
+                    <p>Email: info@sribharathconstruction.com</p>
+                    <p>Phone: +91 XXXXX XXXXX</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Sri Bharath Construction. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Brand Selection Modal -->
+    <div class="brand-modal" id="brandModal" style="display: none;">
+        <div class="brand-modal-overlay" onclick="closeBrandModal()"></div>
+        <div class="brand-modal-content">
+            <div class="brand-modal-header">
+                <h3 id="brandModalTitle">Choose Brand</h3>
+                <button class="brand-modal-close" onclick="closeBrandModal()">×</button>
+            </div>
+            <div class="brand-modal-body" id="brandModalBody">
+                <!-- Brand options will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="firebase-config.js"></script>
+    <script src="brand-data.js"></script>
+    <script src="script.js"></script>
+    <script src="estimate-calculator.js"></script>
+</body>
+</html>
